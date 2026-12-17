@@ -1,59 +1,117 @@
-# TaskManagerApp
+# Task Manager Pro
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+**Version:** 1.0.0  
+**Status:** Version 1 — Initial Release  
+**Built with:** Angular 22, TypeScript, HTML, and CSS
 
-## Development server
+Task Manager Pro is a task-management web application built with Angular. It provides a dashboard to add, search, filter, track, and manage everyday tasks.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- **Dashboard statistics** — View total tasks, completed tasks, pending tasks, overdue tasks, and completion rate.
+- **Add tasks** — Create a task with a title, category, priority, due date, status, and optional description.
+- **Search** — Search tasks by title, description, status, priority, or category.
+- **Filters** — Filter tasks by status, category, and priority.
+- **Completed-task visibility** — Choose whether completed tasks appear in the task list.
+- **Task completion** — Mark a task as completed or move it back to pending.
+- **Delete tasks** — Remove tasks from the list.
+- **Productivity indicator** — See a completion percentage and a productivity message.
+- **Responsive dark UI** — A dark dashboard interface with task cards and an add-task modal.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech Stack
 
-## Code scaffolding
+- Angular 22
+- TypeScript
+- HTML
+- CSS
+- Angular Forms (`FormsModule`)
+- Angular Common (`CommonModule`)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting Started
 
-```bash
-ng generate component component-name
-```
+### Prerequisites
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Install the following:
 
-```bash
-ng generate --help
-```
+- Node.js (use a version compatible with the Angular version in this project)
+- npm
+- Angular CLI (optional; the project can use its local CLI through npm scripts)
 
-## Building
+### Installation
 
-To build the project run:
+1. Clone this repository:
 
-```bash
-ng build
-```
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+2. Open the project folder:
 
-## Running unit tests
+   ```bash
+   cd taskManagerApp
+   ```
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+3. Install dependencies:
 
-```bash
-ng test
-```
+   ```bash
+   npm install
+   ```
 
-## Running end-to-end tests
+4. Start the development server:
 
-For end-to-end (e2e) testing, run:
+   ```bash
+   npm start
+   ```
 
-```bash
-ng e2e
-```
+5. Open your browser at:
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+   ```text
+   http://localhost:4200/
+   ```
 
-## Additional Resources
+The development server reloads the application when source files change.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Available Commands
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the Angular development server |
+| `npm run build` | Create a production build |
+| `npm test` | Run the project's unit tests |
+| `npm run watch` | Build in watch mode |
+
+## Current Version: 1.0.0
+
+This is the first version of Task Manager Pro. It establishes the core task-management dashboard and its main interactions.
+
+### Current Limitations
+
+- Tasks are currently stored in the application's in-memory array. They are not saved to a database or browser storage, so refreshing the page resets changes.
+- User authentication and multi-user support are not included.
+- Backend/API integration is not included.
+
+## Roadmap
+
+Planned improvements for future versions may include:
+
+- Save tasks using browser storage or a backend database.
+- Add task editing.
+- Improve validation and user feedback.
+- Add sorting and more advanced filtering.
+- Add charts and a richer productivity overview.
+- Improve mobile responsiveness and accessibility.
+- Add automated tests for task operations.
+
+## Version History
+
+| Version | Release | Notes |
+| --- | --- | --- |
+| 1.0.0 | Initial release | First working version with task creation, search, filters, task completion, deletion, statistics, and productivity indicator. |
+
+## Developer
+
+**Chaitanya Sutar**
+
+---
+
+This project is being developed iteratively. Future updates will be added as separate versions so the progress and changes can be tracked through Git commits and GitHub history.

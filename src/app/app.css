@@ -1,0 +1,15 @@
+
+/* =================================
+   MAIN APPLICATION CONTAINER
+================================= */
+
+.app-container {
+    width: 100%;
+    min-height: calc(100vh - 70px);
+
+    padding: 0;
+    margin: 0;
+
+    background: #0f172a;
+    box-sizing: border-box;
+}

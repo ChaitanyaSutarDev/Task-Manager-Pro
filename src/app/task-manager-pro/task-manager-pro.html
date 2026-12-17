@@ -1,0 +1,289 @@
+<div class="task-manager-container">
+<!-- header section starts -->
+
+    <div class="header-section">
+        <h1>{{'Task Manager'}}</h1>
+        <p class="header-subtitles">
+            Web Academy by Chaitanya Sutar
+        </p>
+    </div>
+
+<!-- header section ends ################################# -->
+
+
+
+<!-- quick actions bar start -->
+<!-- search bar quick actions bar start -->
+<div class="task-action-section">
+    <div class="task-action-top">
+        <div class="search-box">
+            <input type="text" [(ngModel)]="searchText" placeholder="Search by task title or description...">
+        </div>
+        <button class="add-task-btn" (click)="openAddTaskModal()">
+             + Add New Task
+        </button>
+
+    </div>
+
+
+<!-- search bar quick actions bar ends -->
+
+<!-- filter barr quick actions start -->
+    <div class="filter-bar">
+    <select  class="filter-dropdown" [(ngModel)]="filterStatus">
+        <option value="all">All status</option>
+        @for(status of statuses;track status){
+            <option [value]="status">{{status}}</option>
+        }
+    </select>
+
+    <select  class="filter-dropdown" [(ngModel)]="filterCategory">
+        <option value="all">All Category</option>
+        @for(category of Categories;track category){
+            <option [value]="category">{{category}}</option>
+        }
+    </select>
+
+    <select  class="filter-dropdown" [(ngModel)]="filterPriority">
+        <option value="all">All Priority</option>
+        @for(priority of priorities;track priority){
+            <option [value]="priority">{{priority}}</option>
+        }
+    </select>
+
+    <label for="showCompletedTask">
+        <input type="checkbox" [(ngModel)]="showCompleted" id="showCompletedTask">
+        Show Completed Task
+    </label>
+    </div>
+</div>
+<!-- filter barr quick actions ends -->
+<!-- quick actions bar ends################################### -->
+
+
+<!--222222222222222 statistics cards starts -->
+
+    <div class="stats-container">
+        <div class="stat-card">
+        <div class="stat-label">Total tasks</div>
+        <div class="stat-values">{{tasks.length}}</div>
+        </div>
+
+        <div class="stat-card">
+        <div class="stat-label">Completed</div>
+        <div class="stat-values">{{getCompletedTaskCounts()}}</div>
+        </div>
+
+        <div class="stat-card">
+        <div class="stat-label">Pendings</div>
+        <div class="stat-values">{{getPendingTaskCounts()}}</div>
+        </div>
+
+        <div class="stat-card">
+        <div class="stat-label">OverDue</div>
+        <div class="stat-values">{{getoverDueTaskCounts()}}</div>
+        </div>
+
+         <div class="stat-card">
+        <div class="stat-label">Completion Rate</div>
+        <div class="stat-values"
+         [style.color]="getCompletionRate() > 70? '#10b981' 
+         : getCompletionRate() > 40? '#f59e0b' : '#ef4444' ">
+        <b>{{getCompletionRate()}}%</b></div>
+        </div>
+
+    </div>
+     <!-- statistics cards ends############################## -->
+
+    <!-- productivity alert bar  starts -->
+
+    @switch (getProductivityLevel()) {
+
+        @case('Excellent'){
+            <div class="alert alert-success">
+                [SUCCESS] Outsatnding Productivity !
+                keep upp the great work !
+
+            </div>
+        }
+         @case('good'){
+            <div class="alert alert-info">
+                [GOOD] Good Job !
+                You're maintaine steady progress !
+            </div>
+        }
+          @case('need-improvement'){
+            <div class="alert alert-warning">
+                [WARNING] Your Productivity Could Use a Boost.
+                Focus On Completing TAsk 
+            </div>
+        }
+           @case('poor'){
+            <div class="alert alert-danger">
+                [ALERT] Time To Get Back On Time !
+                Starts with small, Easy tasks.
+                Focus On Completing TAsk 
+            </div>
+        }
+        @default {
+             <div class="alert alert-info">
+              keep tracking your tasks !
+            </div>
+        }
+    }
+<!-- productivity alert bar  ends########################### -->
+
+<!-- add task section starts###################  -->
+
+
+    @if(showAddtaskModal){
+        <div class="model-overlay">
+            <div class="add-task-model">
+                <div class="model-header">
+                    <h2>Add New Task</h2>
+
+                    <button type="button" class="close-modal-btn" (click)="closeAddTaskModal()">
+                        &times;
+                    </button>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                     <label for=""> title *</label>
+                        <input type="text" [(ngModel)]="newTask.title" placeholder="enter task title"
+                        name="task-title" required  (focus)="onFieldFocus('title')"
+                        (blur)="onFieldBlur('title')">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Category *</label>
+                        <select name="task-category" [(ngModel)]="newTask.category" required >
+                            <option value="" disabled>select Category</option>
+                            @for(category of Categories;track category){
+                                <option [value]="category">{{category}}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Priority</label>
+                        <select name="task-priority" [(ngModel)]="newTask.priority">
+                            @for(priority of priorities;track priority){
+                                <option [value]="priority">{{priority}}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">dueDate</label>
+                        <input type="date" [(ngModel)]="newTask.dueDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="">Status</label>
+                        <select name="task-status" [(ngModel)]="newTask.status" required>
+                            @for(status of statuses;track status){
+                                <option [value]="status">{{status}}</option>
+                            }
+                        </select>
+                    </div>
+            
+                    <div class="form-group">
+                        <label for="">Decription</label>
+                        <textarea name="task-textarea" [(ngModel)]="newTask.description" placeholder="enter task description (optional)"></textarea>
+                    </div>
+            </div>
+
+                <div class="form-action">
+                    <button class="btn btn-primary" (click)="AddTask()"
+                    [disabled]="!newTask.title || !newTask.category || !newTask.dueDate"  
+                    [title]=" (!newTask.title || !newTask.category || !newTask.dueDate) ? 'please fill in required fields' :'Add new Tasks' "> Add Task </button>   
+
+                    <button class="btn btn-secondary" (click)="clearForm()">ClearAll</button>
+                </div>
+
+            </div>
+        </div>
+    }   
+  
+    <!-- add task section ends -->
+
+    <!-- task list starts -->
+
+
+    <div class="task-list-section">
+        <div class="list-section-header">
+            <h2>Tasks</h2>
+            <span>Showing {{getFilteredTask().length}} tasks </span>
+        </div>
+
+        @if(getFilteredTask().length>0){
+            <div class="task-list">
+                @for(task of getFilteredTask();track task.id;let idx=$index){
+                    <div class="task-item"
+                    [class]="'priority-' +task.priority"
+                    [class.task-completed]="task.status==='completed'">
+                      <input type="checkbox" class="task-checkbox"[checked]="task.status==='completed'" (change)="toggleTaskCompleted(task.id)">
+
+                     
+                      <div class="task-content">
+                        <div class="task-header">
+                            <span class="task-number">{{idx+1}}</span>
+                            <span class="task-title">{{task.title}}</span>
+                        </div>
+                        @if(task.description){
+                            <p class="task-description">{{task.description}}</p>
+                        }
+
+                        <div class="task-metadata">
+                            <span [class]="'category-tag category-'+task.category">{{task.category}}</span>
+                            <span [class]="'status-badge status-'+task.status">{{task.status}}</span>
+
+                            <span [style.color]="isOverDue(task)?'#ef4444':'#64748b'">
+                                Due : {{task.dueDate.toLocaleDateString()}}</span>
+                        </div>
+                      </div>
+                      <div class="task-actions">
+                        <button class="btn btn-danger" (click)="deleteTask(task.id)">Delete</button>
+                      </div>
+
+                    </div>
+                }
+            </div>
+        }
+        @else {
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    [EMPTY]
+                </div>
+                <div class="empty-state-title">
+                    @if(filterStatus!=='all'||filterCategory!=='all'||filterPriority!=='all'){
+                        No task Match your filters.
+                    }
+                    @else {
+                        No tasks yet.
+                    }
+                </div>
+                   <div class="empty-state-description">
+                    @if(filterStatus!=='all'||filterCategory!=='all'||filterPriority!=='all'){
+                        Try adjusting your filters or add a new task
+                    }
+                    @else {
+                        Add your first task to get Started!
+                    }
+                </div>
+            </div>
+        }
+    </div>
+     <!-- task list ends -->
+
+     <!-- prodctivity score display start -->
+
+     <div class="productivity-score">
+        <div class="score-label">Your productivity label</div>
+        <div class="score-value">{{getCompletionRate()}}%</div>
+        <div class="socre-label">keep going</div>
+     </div>
+        <!-- prodctivity score display end -->
+
+  
+</div>

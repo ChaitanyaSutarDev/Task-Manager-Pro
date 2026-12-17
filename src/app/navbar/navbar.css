@@ -1,0 +1,106 @@
+
+/* ==============================
+   NAVBAR SECTION
+================================ */
+
+.navbar-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 8%;
+    background: #111827;
+    border-bottom: 1px solid #263247;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ==============================
+   LOGO
+================================ */
+
+.logo h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #f8fafc;
+}
+
+/* ==============================
+   NAVIGATION LINKS
+================================ */
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navlinks li a {
+    display: inline-block;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 500;
+    color: #94a3b8;
+
+    padding: 9px 16px;
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.navlinks li a:hover {
+    color: #ffffff;
+    background: #263247;
+}
+
+/* Active Link */
+
+.navlinks li a.active {
+    color: #ffffff;
+    background: #6d28d9;
+    font-weight: 600;
+}
+
+
+
+/* ==============================
+   NAVIGATION HOVER EFFECT
+================================ */
+
+.navlinks li a {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.navlinks li a:hover {
+    color: #ffffff;
+    background: #263247;
+    transform: translateY(-2px);
+}
+
+/* Active Link */
+
+.navlinks li a.active {
+    color: #ffffff;
+    background: #6d28d9;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.3);
+}
+
+/* Active Link Hover */
+
+.navlinks li a.active:hover {
+    background: #7c3aed;
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.4);
+}
